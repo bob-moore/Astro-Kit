@@ -1,0 +1,51 @@
+{
+    "name": "@bmd/astro-kit",
+    "private": true,
+    "version": "0.0.0",
+    "description": "Shared Astro components",
+    "type": "module",
+    "license": "MIT",
+    "engines": {
+        "node": ">=22.22.3"
+    },
+    "exports": {
+        ".": "./src/index.ts",
+        "./Button.astro": "./src/components/Button.astro",
+        "./Accordion.astro": "./src/components/Accordion.astro",
+        "./Icon.astro": "./src/components/Icon.astro",
+        "./IconList.astro": "./src/components/IconList.astro",
+        "./Section.astro": "./src/components/Section.astro",
+        "./Container.astro": "./src/components/Container.astro",
+        "./styles/*.scss": "./src/styles/*.scss"
+    },
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/MDMDevOps/astro-web-kit.git"
+    },
+    "scripts": {
+        "scale": "node src/scripts/generate-scale.mjs",
+        "build:css": "node scripts/build-css.mjs",
+        "test": "node --test --test-concurrency=1 'tests/**/*.test.mjs'",
+        "format": "prettier --write . --ignore-path .gitignore --ignore-path .prettierignore",
+        "format:check": "prettier --check . --ignore-path .gitignore --ignore-path .prettierignore"
+    },
+    "peerDependencies": {
+        "astro": "^7.0.0"
+    },
+    "dependencies": {
+        "@iconify-json/material-symbols": "^1.2.97",
+        "@material-symbols/svg-400": "^0.48.0",
+        "astro-icon": "^1.2.0",
+        "astro-remote": "^0.3.4"
+    },
+    "devDependencies": {
+        "prettier": "^3.9.10",
+        "prettier-plugin-astro": "^1.1.2",
+        "prettier-plugin-svelte": "^4.1.1",
+        "sass": "^1.93.3",
+        "typescript": "^7.0.2"
+    }
+}

@@ -1,0 +1,27 @@
+.article-toc {
+	nav {
+		display: grid;
+		gap: 0;
+		margin-block-start: var(--spacing-size--400);
+	}
+
+	a {
+		color: var( --color--text );
+		text-decoration: none;
+		font-size: var(--font-size--200);
+		border-left: 2px solid var( --color--border);
+		padding: 5px var( --spacing-size--200 );
+
+		&:hover,
+		&:focus-visible,
+		&.is-active {
+			color: var(--color--link);
+			font-weight: 600;
+		}
+
+		&.is-active {
+			border-color: var(--color--link);
+		}
+	}
+
+}

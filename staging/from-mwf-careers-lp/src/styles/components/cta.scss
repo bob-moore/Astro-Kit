@@ -1,0 +1,30 @@
+@use '@styles/mixins';
+
+.cta {
+	&__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-size--600--clamp);
+		align-items: flex-start;
+
+		@include mixins.media('min-width: md') {
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+		}
+	}
+
+	&__title,
+	&__lead {
+		margin: 0;
+	}
+
+	&__lead {
+		margin-top: var(--spacing-size--300);
+		max-width: 52ch;
+	}
+
+	&__action {
+		flex-shrink: 0;
+	}
+}

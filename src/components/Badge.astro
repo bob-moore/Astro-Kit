@@ -1,0 +1,57 @@
+---
+/**
+ * Badge
+ *
+ * Badge with one or more theme-extensible variants.
+ *
+ * @module components
+ * @component Badge
+ * @author Bob Moore <bob.moore@midwestfamilymadison.com>
+ * @version 1.0.0
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { formatVariants } from '../scripts/utilities';
+import '../styles/components/badge.scss';
+
+type Props = (HTMLAttributes<'a'> | HTMLAttributes<'a'>) & {
+	variant?: string | string[];
+	size?: 'default' | 'large' | 'small';
+	width?: 'auto' | 'block';
+	href?: string;
+	label?: string;
+	type?: 'button' | 'submit' | 'reset';
+	icon?: string;
+};
+
+const {
+	variant = 'primary',
+	size = 'default',
+	href,
+	label = '',
+	icon,
+	class: className,
+	...rest
+} = Astro.props;
+
+// Renders an anchor when it navigates, a button when it acts. Never a
+// <div> with a click handler.
+const Tag = href ? 'a' : 'span';
+const tagProps = href ? { href } : {};
+const variants = formatVariants(variant, 'badge');
+---
+
+<Tag
+	class:list={[
+		'badge',
+		variants,
+		className,
+	]}
+	{...tagProps}
+	{...rest}
+>
+	{icon && <span class="badge__icon">{icon}</span>}
+	<span class="badge__content">
+
+		<slot>{label}</slot>
+	</span>
+</Tag>

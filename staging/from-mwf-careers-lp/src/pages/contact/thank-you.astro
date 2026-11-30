@@ -1,0 +1,21 @@
+---
+import Base from '@src/layouts/Base.astro';
+import { webPageGraph } from '@src/seo';
+import { Section, Button } from '@components/index.ts';
+
+const title = 'Thank you';
+const description = 'Your message has been sent.';
+
+// Confirmation pages are not search results.
+const graph = webPageGraph({ url: '/contact/thank-you/', title, description });
+---
+
+<Base {title} {description} index={false} {graph}>
+	<Section width="narrow">
+		<header class="mb-7 grid max-w-narrow gap-3">
+			<h1>Thanks — your message is on its way</h1>
+			<p class="lede">We will reply to the email address you gave us.</p>
+		</header>
+		<Button href="/">Back to the home page</Button>
+	</Section>
+</Base>

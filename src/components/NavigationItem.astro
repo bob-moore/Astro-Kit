@@ -1,0 +1,50 @@
+---
+/**
+ * NavigationItem
+ *
+ * One entry in a Navigation list. The link text is the default slot. Place a
+ * NavigationSubMenu in the `submenu` slot to give the item children.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import NavigationToggle from './NavigationToggle.svelte';
+
+type Props = Omit<HTMLAttributes<'a'>, 'href'> & {
+	href: string;
+	label?: string;
+};
+
+const { href, class: className, label = '', ...rest } = Astro.props;
+const hasSubmenu = Astro.slots.has('submenu');
+const current = Astro.url.pathname === href;
+const hasDescription = Astro.slots.has('description');
+---
+
+<li
+	class:list={[
+		'navigation__item',
+		hasSubmenu && 'navigation__item--has-children',
+	]}
+>
+	<span class="navigation__item-wrapper">
+		<a
+			class:list={['navigation__item-link', className]}
+			{href}
+			aria-current={current ? 'page' : undefined}
+			{...rest}
+		>
+			<span class="navigation__item-label"><slot /></span>
+			{
+				(hasDescription ) && (
+					<span class="navigation__item-description">
+						<slot name="description" />
+					</span>
+				)
+			}
+		</a>
+		{hasSubmenu && (
+			<NavigationToggle client:load label={ label !== '' ? `Toggle submenu for ${label}` : 'Toggle submenu'} />
+		)}
+	</span>
+	<slot name="submenu" />
+
+</li>

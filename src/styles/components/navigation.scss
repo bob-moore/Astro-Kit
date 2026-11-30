@@ -1,0 +1,173 @@
+@layer components {
+	.navigation {
+		a {
+			// color: inherit;
+			line-height: 1;
+		}
+
+		ul {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+
+			li {
+				margin: 0;
+			}
+		}
+
+		&__item-wrapper {
+			display: flex;
+			align-items: center;
+		}
+
+		&__item-link {
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+			gap: var(--spacing-size--100);
+		}
+
+		&__item-label,
+		&__item-description {
+			display: block;
+		}
+
+		&__item-description {
+			font-size: .85em;
+		}
+
+		&__item-wrapper {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+		&__sub-toggle {
+			padding: var(--spacing-size--100);
+		}
+		&__sub-toggle[aria-expanded='true'] .material-symbol {
+			transform: rotate(90deg);
+		}
+		&__sub-nav {
+			padding-inline-start: var(--spacing-size--400);
+		}
+
+		.navigation__sub-toggle {
+			background: transparent;
+			border: none;
+			color: inherit;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 5px;
+
+			svg {
+				transition: transform var(--duration--base) var(--ease--standard);
+			}
+
+			&[aria-expanded='true'] svg {
+				transform: rotate(90deg);
+			}
+		}
+
+		&--inline {
+			a {
+				padding: var(--spacing-size--100);
+			}
+
+			> .navigation__container {
+				display: flex;
+				flex-wrap: wrap;
+			}
+
+			.navigation__item {
+				position: relative;
+			}
+			.navigation__submenu {
+				display: none;
+				position: absolute;
+				z-index: 2;
+				min-width: 12rem;
+				padding: var(--spacing-size--200);
+				border: 1px solid var(--color--rule );
+				background: var( --color--surface );
+			}
+			.navigation__submenu .navigation__submenu {
+				inset-block-start: 0;
+				inset-inline-start: 100%;
+			}
+			.navigation__item:hover > .navigation__submenu,
+			.navigation__item:focus-within > .navigation__submenu {
+				display: block;
+			}
+
+			.navigation__sub-toggle {
+				display: none;
+			}
+		}
+
+		&--stacked {
+
+			.navigation__item {
+				display: flex;
+				flex-direction: column;
+				gap: var(--spacing-size--200);
+			}
+
+			.navigation__container {
+				display: flex;
+				flex-direction: column;
+				gap: var(--spacing-size--200);
+			}
+
+			.navigation__sub-toggle {
+				display: none;
+			}
+
+			.navigation__submenu {
+				margin-left: var(--spacing-size--400);
+			}
+		}
+
+		&--accordion {
+
+			// No flex gap on the item: a collapsed submenu is still a flex child, so a
+			// gap would leave empty space under every item that has children. The
+			// space lives on the submenu's margin and only exists while it is open.
+			.navigation__item {
+				display: flex;
+				flex-direction: column;
+			}
+
+			.navigation__container {
+				display: flex;
+				flex-direction: column;
+				gap: var(--spacing-size--200);
+			}
+
+			.navigation__submenu {
+				margin-left: var(--spacing-size--400);
+				margin-block-start: 0;
+				display: grid;
+				grid-template-rows: 0fr;
+				visibility: hidden; // keep closed links out of the tab order
+				transition:
+					grid-template-rows var(--duration--base) var(--ease--standard),
+					margin-block-start var(--duration--base) var(--ease--standard),
+					visibility 0s linear var(--duration--base);
+			}
+
+			.navigation__submenu > .navigation__container {
+				min-height: 0;
+				overflow: hidden;
+			}
+
+			.navigation__item:has(> .navigation__item-wrapper [aria-expanded='true'])
+				> .navigation__submenu {
+				grid-template-rows: 1fr;
+				margin-block-start: var(--spacing-size--200);
+				visibility: visible;
+				transition-delay: 0s;
+			}
+		}
+	}
+}

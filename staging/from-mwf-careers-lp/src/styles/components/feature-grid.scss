@@ -1,0 +1,21 @@
+.feature-grid {
+	&__item {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-size--300);
+	}
+
+	&__icon {
+		color: var(--accent);
+	}
+
+	&__title {
+		margin: 0;
+		font-size: var(--font-size--500--clamp);
+	}
+
+	&__body {
+		margin: 0;
+		color: var(--ink-soft);
+	}
+}

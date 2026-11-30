@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+// import './style.scss';
+
+type Props = HTMLAttributes<'nav'> & {
+	label?: string;
+};
+
+const {
+	class: className,
+	label,
+	...rest
+} = Astro.props;
+// const current = Astro.url.pathname;
+---
+
+<nav
+	class:list={[`navigation navigation__submenu`, className]}
+	{...rest}
+>
+	<ul class="navigation__container">
+		<slot />
+	</ul>
+</nav>

@@ -1,0 +1,25 @@
+---
+/**
+ * Group
+ *
+ * Flex wrapper that stacks its children in a column or lays them out in a wrapping row.
+ *
+ * @module components
+ * @component Group
+ * @author Bob Moore <bob.moore@midwestfamilymadison.com>
+ * @version 1.0.0
+ */
+import '../styles/components/group.scss';
+
+type Direction = 'column' | 'row' | 'block' | 'grid';
+
+const {
+	class: className,
+	type = 'block',
+	...rest
+}: { class?: string; type?: Direction } = Astro.props;
+---
+
+<div class:list={['group', `group--${type}`, className]} {...rest}>
+	<slot />
+</div>

@@ -1,0 +1,55 @@
+---
+/**
+ * BlockQuote
+ *
+ * Blockquote with one or more theme-extensible variants.
+ *
+ * @module components
+ * @component Button
+ * @author Bob Moore <bob.moore@midwestfamilymadison.com>
+ * @version 1.0.0
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { Markdown } from 'astro-remote';
+import { formatVariants } from '../scripts/utilities';
+import '../styles/components/blockquote.scss';
+
+type Props = (HTMLAttributes<'a'> | HTMLAttributes<'blockquote'>) & {
+	variant?: string | string[];
+	cite?: string;
+	size?: 'small' | 'medium' | 'large';
+	content?: string;
+};
+
+const {
+	variant = '',
+	cite='',
+	size="",
+	content = '',
+	class: className,
+	...rest
+} = Astro.props;
+
+const variants = formatVariants(variant, 'blockquote');
+---
+
+<blockquote
+	class:list={[
+		'blockquote',
+		variants,
+		size && `blockquote--${size}`,
+		className,
+	]}
+	{...rest}
+>
+	<span class="blockquote__content flow">
+		<slot>
+			<Markdown content={content} />
+		</slot>
+	</span>
+	{cite && <cite class="blockquote__cite">
+		<slot name="cite">
+			<cite set:html={cite}></cite>
+		</slot>
+	</cite>}
+</blockquote>

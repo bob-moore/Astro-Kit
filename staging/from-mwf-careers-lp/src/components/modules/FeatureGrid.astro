@@ -1,0 +1,73 @@
+---
+/**
+ * FeatureGrid
+ *
+ * Starter example grid of icon, title and body features. Not used on this site.
+ *
+ * @module components
+ * @component FeatureGrid
+ * @author Bob Moore <bob.moore@midwestfamilymadison.com>
+ * @version 1.0.0
+ */
+import Section from '@components/Section.astro';
+import Icon from '@components/Icon.astro';
+import '@styles/components/feature-grid.scss';
+
+interface Feature {
+	title: string;
+	body: string;
+	/** Material Symbols name, e.g. `bolt`. */
+	icon?: string;
+}
+
+interface Props {
+	eyebrow?: string;
+	title?: string;
+	lead?: string;
+	features: Feature[];
+	columns?: 2 | 3 | 4;
+	variant?: 'default' | 'raised';
+}
+
+const {
+	eyebrow,
+	title,
+	lead,
+	features,
+	columns = 3,
+	variant = 'default',
+} = Astro.props;
+
+// Full class strings so Tailwind's scanner can see them.
+const cols = {
+	2: 'sm:grid-cols-2',
+	3: 'sm:grid-cols-2 lg:grid-cols-3',
+	4: 'sm:grid-cols-2 lg:grid-cols-4',
+} as const;
+---
+
+<Section {variant} class="feature-grid">
+	{title && (
+		<header class="mb-7 grid max-w-narrow gap-3">
+			{eyebrow && <p class="eyebrow">{eyebrow}</p>}
+			<h2>{title}</h2>
+			{lead && <p class="lede">{lead}</p>}
+		</header>
+	)}
+
+	<div class:list={['grid gap-6', cols[columns]]}>
+		{features.map((feature) => (
+			<div class="feature-grid__item">
+				{feature.icon && (
+					<Icon
+						name={feature.icon}
+						size={28}
+						class="feature-grid__icon"
+					/>
+				)}
+				<h3 class="feature-grid__title">{feature.title}</h3>
+				<p class="feature-grid__body">{feature.body}</p>
+			</div>
+		))}
+	</div>
+</Section>

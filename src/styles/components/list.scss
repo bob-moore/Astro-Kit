@@ -1,0 +1,27 @@
+@layer components {
+	.list {
+		&--icon {
+			margin-inline-start: 0;
+			padding-inline-start: 0;
+
+			li {
+				list-style: none;
+			}
+		}
+		&--disc {
+			li {
+				list-style: disc;
+			}
+		}
+		&--circle {
+			li {
+				list-style: circle;
+			}
+		}
+		&--square {
+			li {
+				list-style: square;
+			}
+		}
+	}
+}

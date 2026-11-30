@@ -1,0 +1,6 @@
+@layer components {
+	.accordion {
+		display: grid;
+		gap: var(--spacing-size--200);
+	}
+}

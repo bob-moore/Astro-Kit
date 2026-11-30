@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import '../styles/components/navigation.scss';
+
+type Props = HTMLAttributes<'nav'> & {
+	label?: string;
+	variant?: 'inline' | 'stacked' | 'accordion';
+};
+
+const {
+	label,
+	variant = 'stacked',
+	class: className,
+	id,
+	...rest
+} = Astro.props;
+const menuId = id ?? `navigation-${crypto.randomUUID()}`;
+// const current = Astro.url.pathname;
+---
+
+<nav
+	class:list={['navigation', `navigation--${variant}`, className]}
+	id={menuId}
+	aria-label={label}
+	{...rest}
+>
+	<ul class="navigation__container">
+		<slot />
+	</ul>
+</nav>

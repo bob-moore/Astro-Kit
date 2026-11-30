@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import { webPageGraph } from '@src/seo';
+import { Section } from '@components/index.ts';
+import { PostList } from '@components/modules';
+
+interface Props {
+	title: string;
+	description: string;
+	eyebrow?: string;
+	posts: CollectionEntry<'posts'>[];
+	breadcrumbs?: { name: string; path: string }[];
+}
+
+const { title, description, eyebrow, posts, breadcrumbs = [] } = Astro.props;
+
+const graph = webPageGraph({
+	url: Astro.url.pathname,
+	title,
+	description,
+	breadcrumbs,
+});
+---
+
+<Base {title} {description} {graph}>
+	<Section>
+		<header class="mb-7 grid max-w-narrow gap-3">
+			{eyebrow && <p class="eyebrow">{eyebrow}</p>}
+			<h1>{title}</h1>
+			<p class="lede">{description}</p>
+		</header>
+		<PostList {posts} />
+	</Section>
+</Base>

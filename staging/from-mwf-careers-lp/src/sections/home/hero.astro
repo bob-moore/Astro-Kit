@@ -1,0 +1,44 @@
+---
+import { Section, Button, ApplyForm, Group } from '@components/index.ts';
+import { getJobs } from '@src/lib/jobs';
+const jobs = await getJobs();
+---
+
+<!-- <style>
+	.hero {
+		background: var(--panel);
+		color: var(--ink-inverse);
+	}
+</style> -->
+
+<Section class="hero">
+	<Group class="grid md:grid-cols-12 gap-6">
+		<Group class="md:col-span-7">
+			<p class="eyebrow">Now hiring in Madison, WI</p>
+			<h1 class="larger">
+				Stop punching the clock. Start building something that matters.
+			</h1>
+			<p class="lede">
+				Join the radio and digital marketing team that turns local
+				Madison businesses into local legends, and rewards you for the
+				results.
+			</p>
+			<Group direction="row">
+				<Button href="#roles" size="large">
+					See open positions
+				</Button>
+				<Button href="#process" variant="secondary" size="large">
+					How hiring works
+				</Button>
+			</Group>
+		</Group>
+		<Group class="md:col-span-5">
+			<ApplyForm
+				roles={jobs.map((job) => ({
+					id: job.id,
+					title: job.data.title,
+				}))}
+			/>
+		</Group>
+	</Group>
+</Section>

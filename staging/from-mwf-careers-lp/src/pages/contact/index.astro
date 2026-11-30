@@ -1,0 +1,29 @@
+---
+import Base from '@src/layouts/Base.astro';
+import { webPageGraph } from '@src/seo';
+import { Section } from '@components/index.ts';
+import { ContactForm } from '@components/modules';
+
+const title = 'Contact';
+const description = 'Send a message and we will reply by email.';
+
+const graph = webPageGraph({
+	url: '/contact/',
+	title,
+	description,
+	breadcrumbs: [
+		{ name: 'Home', path: '/' },
+		{ name: 'Contact', path: '/contact/' },
+	],
+});
+---
+
+<Base {title} {description} {graph}>
+	<Section width="narrow">
+		<header class="mb-7 grid max-w-narrow gap-3">
+			<h1>Get in touch</h1>
+			<p class="lede">{description}</p>
+		</header>
+		<ContactForm client:load formId="contact" />
+	</Section>
+</Base>

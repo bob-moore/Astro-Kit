@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import BlogArchive from '@src/layouts/BlogArchive.astro';
+import { slugifyTerm, sortPosts, categoryPath } from '@src/lib/blog';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('posts', ({ data }) => !data.draft);
+	const terms = [...new Set(posts.map((post) => post.data.category))];
+
+	return terms.map((term) => ({
+		params: { category: slugifyTerm(term) },
+		props: {
+			term,
+			posts: posts.filter((post) => post.data.category === term),
+		},
+	}));
+}
+
+const { term, posts } = Astro.props;
+---
+
+<BlogArchive
+	eyebrow="Category"
+	title={term}
+	description={`Posts filed under ${term}.`}
+	posts={sortPosts(posts)}
+	breadcrumbs={[
+		{ name: 'Home', path: '/' },
+		{ name: 'Blog', path: '/blog/' },
+		{ name: term, path: categoryPath(term) },
+	]}
+/>

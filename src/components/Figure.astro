@@ -1,0 +1,60 @@
+---
+/**
+ * Figure
+ *
+ * Figure with one or more theme-extensible variants.
+ *
+ * @module components
+ * @component Figure
+ * @author Bob Moore <bob.moore@midwestfamilymadison.com>
+ * @version 1.0.0
+ */
+import type { HTMLAttributes } from 'astro/types';
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { Markdown } from 'astro-remote';
+import { formatVariants } from '../scripts/utilities';
+
+type Props = HTMLAttributes<'figure'> & {
+	variant?: string | string[];
+	caption?: string;
+	alt: string;
+	/** An imported image: `import hero from '../assets/hero.jpg'`. */
+	image: ImageMetadata;
+	/** Passed to <Image>. `alt` is required; `src` comes from `image`. */
+	imgProps?: Omit<HTMLAttributes<'img'>, 'src' | 'width' | 'height'> & {
+		width?: number;
+		height?: number;
+		widths?: number[];
+		quality?: number | 'low' | 'mid' | 'high' | 'max';
+	};
+};
+
+const {
+	variant = '',
+	caption = '',
+	image,
+	alt,
+	imgProps,
+	class: className,
+	...rest
+} = Astro.props;
+
+const variants = formatVariants(variant, 'figure');
+---
+
+<figure
+	class:list={[
+		'figure',
+		variants,
+		className,
+	]}
+	{...rest}
+>
+	<Image src={image} alt={alt} {...imgProps} />
+	{caption && <figcaption class="figure__caption">
+		<slot name="caption">
+			<Markdown content={caption} />
+		</slot>
+	</figcaption>}
+</figure>

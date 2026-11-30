@@ -1,0 +1,34 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import ListItem from './ListItem.astro';
+import '../styles/components/list.scss';
+
+type Props = HTMLAttributes<'ul'> & {
+	items?: string[];
+	iconName?: string;
+	iconSize?: number;
+	type?: 'icon' | 'disc' | 'circle' | 'square';
+	iconOffset?: string;
+};
+
+const {
+	items = [],
+	iconName = '',
+	iconSize = 20,
+	class: className,
+	type = iconName !== '' ? 'icon' : 'disc',
+	iconOffset = '',
+	...rest
+} = Astro.props;
+---
+
+<ul class:list={['list', className, `list--${type}`]} {...rest}>
+	<slot >
+		{ items.length > 0 && items.map((item) => (
+			<ListItem iconName={iconName} iconSize={iconSize} iconOffset={iconOffset}>
+				<Fragment set:html={item} />
+			</ListItem>
+		))}
+	</slot>
+</ul>

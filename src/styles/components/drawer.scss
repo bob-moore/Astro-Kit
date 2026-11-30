@@ -1,0 +1,103 @@
+@layer components {
+	// Native <dialog> opened with showModal(): top layer, focus trap, Escape,
+	// inert page and ::backdrop come from the platform. The slide is CSS only:
+	// closed state is the base rule, [open] is the target, @starting-style is
+	// the entry origin, and allow-discrete keeps it rendered while it leaves.
+	.drawer {
+		--drawer-size: min(24rem, 100%);
+		--drawer-offset: 100% 0;
+
+		position: fixed;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		max-width: none;
+		max-height: none;
+		overflow: auto;
+		color: var(--color--ink);
+		background: var(--color--surface);
+		translate: var(--drawer-offset);
+		transition:
+			translate var(--duration--base) var(--ease--standard),
+			overlay var(--duration--base) allow-discrete,
+			display var(--duration--base) allow-discrete;
+
+		&::backdrop {
+			background: var(--drawer-backdrop, rgb(0 0 0 / 0.5));
+			opacity: 0;
+			transition:
+				opacity var(--duration--base) var(--ease--standard),
+				overlay var(--duration--base) allow-discrete,
+				display var(--duration--base) allow-discrete;
+		}
+
+		&[open] {
+			translate: 0 0;
+		}
+
+		&[open]::backdrop {
+			opacity: 1;
+		}
+
+		@starting-style {
+			&[open] {
+				translate: var(--drawer-offset);
+			}
+
+			&[open]::backdrop {
+				opacity: 0;
+			}
+		}
+
+		// Sides. Offsets are physical because `translate` has no logical form.
+		&--end {
+			inset: 0 0 0 auto;
+			inline-size: var(--drawer-size);
+			block-size: 100dvh;
+			--drawer-offset: 100% 0;
+		}
+
+		&--start {
+			inset: 0 auto 0 0;
+			inline-size: var(--drawer-size);
+			block-size: 100dvh;
+			--drawer-offset: -100% 0;
+		}
+
+		&--top {
+			inset: 0 0 auto 0;
+			inline-size: 100%;
+			block-size: min(24rem, 100dvh);
+			--drawer-offset: 0 -100%;
+		}
+
+		&--bottom {
+			inset: auto 0 0 0;
+			inline-size: 100%;
+			block-size: min(24rem, 100dvh);
+			--drawer-offset: 0 100%;
+		}
+	}
+
+	.drawer__controls {
+		display: flex;
+		justify-content: flex-end;
+		padding: var(--spacing-size--200);
+	}
+
+	.drawer__inner {
+		padding: var(--spacing-size--300);
+	}
+
+	// A modal dialog does not lock page scroll on its own.
+	body:has(.drawer[open]) {
+		overflow: hidden;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.drawer,
+		.drawer::backdrop {
+			transition-duration: 0.01ms;
+		}
+	}
+}

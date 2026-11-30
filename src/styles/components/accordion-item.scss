@@ -1,0 +1,60 @@
+@layer components {
+	.accordion-item {
+		border: 1px solid var(--color--rule);
+		interpolate-size: allow-keywords;
+
+		summary {
+			padding: var(--spacing-size--300);
+
+			cursor: pointer;
+
+			// The icon replaces the native disclosure triangle. `display` is not allowed
+			// on ::marker, so hide it with `content`; Safari uses the -webkit- pseudo.
+			&:has(.icon) {
+				list-style: none;
+				display: flex;
+				display: flex;
+				align-items: center;
+				gap: var(--spacing-size--200);
+
+				&::marker {
+					content: '';
+				}
+
+				&::-webkit-details-marker {
+					display: none;
+				}
+			}
+		}
+
+		.accordion-item__panel {
+			padding: var(--spacing-size--300);
+			border-top: 1px solid var(--color--rule);
+		}
+
+		&::details-content {
+			height: 0;
+			overflow: clip;
+			transition:
+				height var(--duration--base) var(--ease--standard),
+				content-visibility var(--duration--base) allow-discrete;
+		}
+
+		summary .icon {
+			transition: transform var(--duration--base) var(--ease--standard);
+		}
+
+		&--icon-after summary {
+			flex-direction: row-reverse;
+			justify-content: space-between;
+		}
+
+		&[open] summary .icon {
+			transform: rotate(90deg);
+		}
+
+		&[open]::details-content {
+			height: auto;
+		}
+	}
+}

@@ -1,0 +1,102 @@
+// Semantic layer. Components reference these names, never a raw value.
+// Raw scale tokens live in _scale.scss and are generated — see design.md.
+// ---------------------------------------------------------------------
+// Every value below is a STARTER value. Replace the palette, families, radii
+// and elevation when a project's visual direction is decided. The slot NAMES
+// are portable: a rebrand edits this file and nothing else.
+// ---------------------------------------------------------------------
+// Contrast: every text token carries its measured ratio against its intended
+// background. Anything under 4.5:1 is labelled decoration-only with an
+// explicit prohibition list. Measure and update these when the palette changes.
+
+
+@layer components {
+	:root {
+		--color--ink: #16181d;
+		--color--ink-soft: #52565f;
+		--color--label: #5f636c;
+		--color--ink-inverse: #f4f5f7;
+		--color--surface: #fff;
+		--color--surface--inverted: #0f1115;
+		--color--ground: #fff;
+		--color--ground-raised: #f6f7f9;
+
+		// Rules
+		--color--rule: #e3e6ea; // structural dividers, row rules
+
+		// Brand colors - primary brand accent and its variations, normally replaced first in a new project
+		--color--primary: #0462E5; // primary brand color
+		--color--primary-raised: color-mix(in srgb, var(--color--primary) 80%, #fff );
+		--color--primary-grounded: color-mix(in srgb, var(--color--primary) 80%, #000 );
+
+		--color--secondary: #293142; // secondary brand color
+		--color--secondary-raised: color-mix(in srgb, var(--color--secondary) 80%, #fff );
+		--color--secondary-grounded: color-mix(in srgb, var(--color--secondary) 80%, #000 );
+
+		--color--accent: #5627D2; // brand accent
+		--color--accent-raised: color-mix(in srgb, var(--color--accent) 80%, #fff );
+		--color--accent-grounded: color-mix(in srgb, var(--color--accent) 80%, #000 );
+
+		// State
+		--color--focus: var(--color--accent);
+		--color--info: var(--color--accent);
+		--color--error: #b4181b; //  6.07:1
+		--color--success: #136b32; //  6.11:1
+		--color--warning: #8a5200; //  5.56:1
+
+		// Families — replace with the project's chosen faces.
+		// Always end with a real fallback stack.
+		--font-family--display: system-ui, -apple-system, 'Segoe UI', sans-serif;
+		--font-family--body: system-ui, -apple-system, 'Segoe UI', sans-serif;
+		--font-family--mono: ui-monospace, 'SFMono-Regular', menlo, monospace;
+		--font-family--serif: Georgia, 'Iowan Old Style', 'Apple Garamond', Baskerville, 'Times New Roman', 'Droid Serif', Times, 'Source Serif Pro', serif;
+
+		// Line height — retune these when the typeface changes, not the size scale
+		--line-height--tight: 1.05; // display and headings
+		--line-height--snug: 1.2; // labels, eyebrows, short UI strings
+		--line-height--base: 1.6; // body copy
+		--line-height--prose: 1.75; // long-form article text
+
+		// Tracking — tightens as size grows, loosens as size shrinks
+		--tracking--display: -0.038em; // largest display line only
+		--tracking--tight: -0.03em; // headings
+		--tracking--base: 0; // body
+		--tracking--wide: 0.12em; // uppercase labels and eyebrows
+
+		// Weight
+		--weight--body: 400;
+		--weight--heading: 600;
+		--weight--label: 700;
+
+		// Radius — commit deliberately. All-zero reads engineered; a consistent
+		// non-zero radius reads soft. Mixed radii read accidental.
+		--radius--sm: 0.25rem;
+		--radius--base: 0.5rem;
+		--radius--lg: 0.875rem;
+		--radius--full: 999px;
+
+		// Elevation. Delete these if the design uses no shadow, so nobody adds one.
+		--shadow--sm: 0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent);
+		--shadow--base: 0 12px 32px -16px
+			color-mix(in srgb, var(--ink) 28%, transparent);
+
+		// Motion
+		--duration--fast: 150ms;
+		--duration--base: 250ms;
+		--duration--slow: 400ms;
+		--ease--standard: cubic-bezier(0.5, 0.25, 0, 1);
+		--ease--out: ease-out;
+
+		// Z-index layers. Never write a raw integer in a component.
+		--z--base: 0;
+		--z--raised: 1;
+		--z--sticky: 10;
+		--z--overlay: 100;
+		--z--modal: 1000;
+
+		--container-width: 65rem;
+		--container-width--wide: 90rem;
+		--container-width--narrow: 70ch; // measure cap for long-form prose
+		--sidebar-width: 35ch;
+	}
+}

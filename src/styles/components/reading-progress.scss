@@ -1,0 +1,37 @@
+@layer components {
+	// Hidden until the browser can drive the animation from scroll, so an
+	// unsupported browser never shows an empty or stuck bar.
+	.reading-progress {
+		display: none;
+	}
+
+	@supports (animation-timeline: scroll()) {
+		.reading-progress {
+			display: block;
+			position: fixed;
+			inset: 0 0 auto;
+			z-index: var(--z-index--progress, 100);
+			block-size: var(--reading-progress--size, 4px);
+			pointer-events: none;
+		}
+
+		.reading-progress__indicator {
+			display: block;
+			block-size: 100%;
+			background: var(--reading-progress--color, var(--color--primary));
+			transform-origin: left center;
+			animation: reading-progress-grow linear both;
+			animation-timeline: scroll(root);
+		}
+
+		@keyframes reading-progress-grow {
+			from {
+				transform: scaleX(0);
+			}
+
+			to {
+				transform: scaleX(1);
+			}
+		}
+	}
+}

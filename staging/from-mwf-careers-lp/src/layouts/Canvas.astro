@@ -1,0 +1,23 @@
+---
+/**
+ * Canvas Page Layout
+ *
+ * This layout provides a canvas for pages that require a full-page layout
+ * without the standard header and footer. Useful for one-off pages that need a clean slate.
+ *
+ * @author Bob Moore <bob.moore@midwestfamilymadison.com>
+ * @module layouts
+ * @component Canvas
+ */
+
+import type { ComponentProps } from 'astro/types';
+import Base from './Base.astro';
+
+type Props = ComponentProps<typeof Base>;
+---
+
+<Base {...Astro.props}>
+	<Fragment slot="header" />
+	<slot />
+	<Fragment slot="footer" />
+</Base>

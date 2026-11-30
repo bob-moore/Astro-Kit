@@ -1,0 +1,33 @@
+.post-card {
+	&__meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-size--300);
+		margin: 0;
+		font-family: var(--font-family--mono);
+		font-size: var(--font-size--100);
+		letter-spacing: var(--tracking--wide);
+		text-transform: uppercase;
+		color: var(--label);
+	}
+
+	&__category:hover,
+	&__category:focus-visible {
+		color: var(--accent);
+	}
+
+	&__title {
+		margin: 0;
+		font-size: var(--font-size--600--clamp);
+
+		a:hover,
+		a:focus-visible {
+			color: var(--accent);
+		}
+	}
+
+	&__excerpt {
+		margin: 0;
+		color: var(--ink-soft);
+	}
+}

@@ -1,0 +1,43 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import { Markdown } from 'astro-remote';
+import { formatVariants } from '../scripts/utilities';
+import '../styles/components/accordion-item.scss';
+
+export type Props = HTMLAttributes<'details'> & {
+	label: string;
+	icon?: string;
+	group?: string;
+	content?: string;
+	variant?: string | string[];
+	iconPosition?: 'before' | 'after';
+};
+
+const {
+	label,
+	content = '',
+	icon = '',
+	iconPosition = 'before',
+	group,
+	variant = '',
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<details
+	class:list={['accordion-item', `accordion-item--icon-${iconPosition}`, ...formatVariants(variant,'accordion'), className]}
+	name={group}
+	{...rest}
+>
+	<summary class="accordion-item__label">
+		{icon && <Icon name={icon} />}
+		<span>{label}</span>
+	</summary>
+	<div class="accordion-item__panel prose flow">
+		<slot>
+			<Markdown content={content} />
+		</slot>
+	</div>
+</details>

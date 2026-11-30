@@ -1,0 +1,45 @@
+@layer components {
+	.info-box {
+		display: grid;
+		grid-template-columns: 1fr;
+		align-content: start;
+		gap: var(--spacing-size--200);
+		padding: var(--spacing-size--300);
+		border: 1px solid var(--color--rule);
+		background: var(--color--surface);
+
+		// With an icon the body lines up under the title, not the icon.
+		&--inline {
+			grid-template-columns: auto 1fr;
+			column-gap: var(--spacing-size--200);
+		}
+
+		&__icon {
+			color: var(--color--primary);
+			// Centre the icon on the title's first line.
+			align-self: center;
+		}
+
+		&__title {
+			margin: 0;
+			line-height: var(--line-height--snug);
+		}
+
+		&__body {
+			font-size: var(--font-size--200);
+			grid-column: 1 / -1;
+
+			> :first-child {
+				margin-top: 0;
+			}
+
+			> :last-child {
+				margin-bottom: 0;
+			}
+		}
+
+		&--inline &__body {
+			grid-column: 2;
+		}
+	}
+}

@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import BlogArchive from '@src/layouts/BlogArchive.astro';
+import { slugifyTerm, sortPosts, tagPath } from '@src/lib/blog';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('posts', ({ data }) => !data.draft);
+	const terms = [...new Set(posts.flatMap((post) => post.data.tags))];
+
+	return terms.map((term) => ({
+		params: { slug: slugifyTerm(term) },
+		props: {
+			term,
+			posts: posts.filter((post) => post.data.tags.includes(term)),
+		},
+	}));
+}
+
+const { term, posts } = Astro.props;
+---
+
+<BlogArchive
+	eyebrow="Tag"
+	title={term}
+	description={`Posts tagged ${term}.`}
+	posts={sortPosts(posts)}
+	breadcrumbs={[
+		{ name: 'Home', path: '/' },
+		{ name: 'Blog', path: '/blog/' },
+		{ name: term, path: tagPath(term) },
+	]}
+/>

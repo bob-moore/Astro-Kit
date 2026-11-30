@@ -1,0 +1,74 @@
+---
+import { Section, Button, ApplyForm, Group, Icon } from '@components/index.ts';
+import { getJobs } from '@src/lib/jobs';
+const jobs = await getJobs();
+const perks = [
+	{
+		icon: 'health_and_safety',
+		title: 'Health coverage',
+		body: 'Medical, dental and vision coverage on our full-time roles.',
+	},
+	{
+		icon: 'savings',
+		title: '401(k) with match',
+		body: 'Save for the long term with a company match on your 401(k).',
+	},
+	{
+		icon: 'beach_access',
+		title: 'Vacation and sick time',
+		body: 'Time away to recharge, so you can show up at your best.',
+	},
+	{
+		icon: 'fitness_center',
+		title: 'Paid gym membership',
+		body: 'A paid annual membership at local fitness clubs.',
+	},
+	{
+		icon: 'school',
+		title: 'Training and growth',
+		body: 'Extensive initial and ongoing training, and we prioritize internal promotions.',
+	},
+	{
+		icon: 'celebration',
+		title: 'Community events',
+		body: 'Plenty of chances to take part in exciting community events.',
+	},
+];
+---
+
+<style>
+	.perks__container {
+		margin-top: var(--spacing-size--700--clamp);
+
+		> .group {
+			background: var(--surface);
+			padding: var(--spacing-size--400);
+		}
+
+		p {
+			font-size: var(--font-size--300);
+		}
+	}
+
+	.perks__title {
+		font-size: var(--font-size--500--clamp--smaller);
+	}
+
+	.perks__icon {
+		color: var(--brand);
+	}
+</style>
+
+<Section class="perks" flow>
+	<p class="eyebrow">What You Get</p>
+	<h2>We invest in people who deliver</h2>
+	<div class="perks__container hairline-grid grid sm:grid-cols-2 md:grid-cols-3">
+		{perks.map((item) => (
+			<Group>
+				<Icon name={item.icon} size={32} class="perks__icon" />
+				<h3 class="perks__title">{item.title}</h3>
+				<p>{item.body}</p>
+			</Group>
+		))}
+	</div>
+</Section>

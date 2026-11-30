@@ -1,0 +1,48 @@
+---
+/**
+ * CTA
+ *
+ * Starter example call-to-action band. Not used on this site.
+ *
+ * @module components
+ * @component CTA
+ * @author Bob Moore <bob.moore@midwestfamilymadison.com>
+ * @version 1.0.0
+ */
+import Section from '@components/Section.astro';
+import Button from '@components/Button.astro';
+import '@styles/components/cta.scss';
+
+interface Props {
+	title: string;
+	lead?: string;
+	actionLabel: string;
+	actionHref: string;
+	variant?: 'accent' | 'panel' | 'raised';
+}
+
+const {
+	title,
+	lead,
+	actionLabel,
+	actionHref,
+	variant = 'accent',
+} = Astro.props;
+---
+
+<Section {variant} class="cta">
+	<div class="cta__inner">
+		<div class="cta__copy">
+			<h2 class="cta__title">{title}</h2>
+			{lead && <p class="cta__lead">{lead}</p>}
+		</div>
+		<Button
+			href={actionHref}
+			variant="secondary"
+			size="large"
+			class="cta__action"
+		>
+			{actionLabel}
+		</Button>
+	</div>
+</Section>

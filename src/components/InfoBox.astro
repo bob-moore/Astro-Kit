@@ -1,0 +1,52 @@
+---
+/**
+ * InfoBox
+ *
+ * Bordered box with an optional icon, a heading and short body copy in the
+ * default slot. Compose several in a Group grid for a feature or service
+ * list.
+ *
+ * @module components
+ * @component InfoBox
+ * @version 1.0.0
+ */
+import type { HTMLAttributes } from 'astro/types';
+import Heading from './Heading.astro';
+import Icon from './Icon.astro';
+import { formatVariants } from '../scripts/utilities';
+import '../styles/components/info-box.scss';
+
+type Props = HTMLAttributes<'div'> & {
+	/** Heading text. */
+	title: string;
+	/** Material Symbols name. Omit for a box without an icon. */
+	icon?: string;
+	/** Heading level, so the box fits the page outline. */
+	headingLevel?: '2' | '3' | '4' | '5' | '6';
+	variant?: string | string[];
+};
+
+const {
+	title,
+	icon,
+	headingLevel = '3',
+	variant = '',
+	class: className,
+	...rest
+} = Astro.props;
+
+const variants = formatVariants(variant, 'info-box');
+---
+
+<div
+	class:list={['info-box', variants, className]}
+	{...rest}
+>
+	{icon && <Icon name={icon} size={24} class="info-box__icon" />}
+	<Heading level={headingLevel} class="info-box__title font-size--500">
+		{title}
+	</Heading>
+	<div class="info-box__body">
+		<slot />
+	</div>
+</div>

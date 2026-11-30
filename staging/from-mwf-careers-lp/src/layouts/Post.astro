@@ -1,0 +1,116 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import { blogPostingGraph } from '@src/seo';
+import { categoryPath, tagPath, postPath } from '@src/lib/blog';
+import { Section, PublishDate, TagList, Prose } from '@components/index.ts';
+
+interface Props {
+	post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const {
+	title,
+	description,
+	metaTitle,
+	metaDescription,
+	category,
+	tags,
+	publishDate,
+	updatedDate,
+	author,
+	index,
+	follow,
+} = post.data;
+
+const url = postPath(post);
+
+const graph = blogPostingGraph({
+	url,
+	title,
+	description,
+	publishDate,
+	updatedDate,
+	category,
+	tags,
+	authorName: author,
+	breadcrumbs: [
+		{ name: 'Blog', path: '/blog/' },
+		{ name: category, path: categoryPath(category) },
+		{ name: title, path: url },
+	],
+});
+---
+
+<Base
+	title={metaTitle ?? title}
+	description={metaDescription ?? description}
+	{index}
+	{follow}
+	ogType="article"
+	article={{
+		publishedTime: publishDate,
+		modifiedTime: updatedDate,
+		tags,
+		section: category,
+	}}
+	{graph}
+>
+	<Section width="narrow">
+		<article class="post">
+			<header class="post__header">
+				<p class="eyebrow">
+					<a href={categoryPath(category)}>{category}</a>
+				</p>
+				<h1>{title}</h1>
+				<p class="post__meta muted">
+					<PublishDate date={publishDate} />
+					{updatedDate && (
+						<>
+							{' '}
+							· Updated <PublishDate date={updatedDate} />
+						</>
+					)}
+					{author && <> · {author}</>}
+				</p>
+			</header>
+
+			<Prose>
+				<slot />
+			</Prose>
+
+			{tags.length > 0 && (
+				<footer class="post__footer">
+					<TagList
+						items={tags.map((tag) => ({
+							label: tag,
+							href: tagPath(tag),
+						}))}
+					/>
+				</footer>
+			)}
+		</article>
+	</Section>
+</Base>
+
+<style lang="scss">
+	.post__header {
+		margin-bottom: var(--spacing-size--800--clamp);
+
+		h1 {
+			margin-block: var(--spacing-size--300);
+		}
+	}
+
+	.post__meta {
+		margin: 0;
+		font-size: var(--font-size--200);
+	}
+
+	.post__footer {
+		margin-top: var(--spacing-size--800--clamp);
+		padding-top: var(--spacing-size--500);
+		border-top: 1px solid var(--rule);
+	}
+</style>

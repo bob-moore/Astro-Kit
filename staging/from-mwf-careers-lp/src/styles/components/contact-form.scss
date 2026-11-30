@@ -1,0 +1,92 @@
+@use '@styles/mixins';
+
+.site-form {
+	display: grid;
+	gap: var(--spacing-size--500);
+	max-width: 36rem;
+
+	&__field {
+		display: grid;
+		gap: var(--spacing-size--200);
+
+		&--check {
+			grid-template-columns: auto 1fr;
+			align-items: start;
+		}
+	}
+
+	label {
+		font-weight: var(--weight--label);
+	}
+
+	input,
+	textarea {
+		width: 100%;
+		padding: var(--form-padding);
+		border: 1px solid var(--form-border);
+		border-radius: var(--form-radius);
+		background: var(--form-background);
+		color: inherit;
+		font: inherit;
+
+		&[aria-invalid='true'] {
+			border-color: var(--error);
+		}
+	}
+
+	&--check input {
+		width: auto;
+	}
+
+	textarea {
+		resize: vertical;
+	}
+
+	&__optional,
+	&__help {
+		color: var(--ink-soft);
+		font-size: var(--font-size--200);
+		font-weight: var(--weight--body);
+	}
+
+	&__help,
+	&__error,
+	&__consent {
+		margin: 0;
+	}
+
+	&__error {
+		color: var(--error);
+		font-size: var(--font-size--200);
+	}
+
+	&__consent {
+		color: var(--ink-soft);
+		font-size: var(--font-size--200);
+	}
+
+	&__summary {
+		padding: var(--spacing-size--400);
+		border: 1px solid var(--error);
+		border-radius: var(--radius--sm);
+		color: var(--error);
+
+		p:first-child {
+			margin-top: 0;
+		}
+
+		ul {
+			margin-bottom: 0;
+		}
+	}
+
+	// Visually hidden, and hidden from assistive tech by aria-hidden on the
+	// wrapper. Not `display: none` — some bots skip those.
+	&__gotcha {
+		@include mixins.invisible;
+	}
+
+	button[type='submit'] {
+		justify-self: start;
+	}
+}

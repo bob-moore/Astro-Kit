@@ -1,0 +1,15 @@
+import { chromium } from '/Users/bobmoore/Dev/Sites/forms-spike/node_modules/playwright/index.mjs';
+const b = await chromium.launch({ executablePath: process.env.CHROMIUM });
+const p = await (await b.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+await p.goto('http://localhost:4393/', { waitUntil: 'networkidle' }); await p.waitForTimeout(500);
+const measure = async (label) => { const r = await p.evaluate(() => { const s = document.querySelector('#roles .sticky'); const col = s.parentElement; const grid = col.parentElement; const cs = (e) => getComputedStyle(e); const chain = []; for (let e = s.parentElement; e && e !== document.body; e = e.parentElement) if (/(auto|hidden|scroll|clip)/.test(cs(e).overflowX + cs(e).overflowY)) chain.push(e.tagName + '.' + e.className.slice(0, 30)); return { stickyTop: Math.round(s.getBoundingClientRect().top), stickyH: Math.round(s.offsetHeight), colH: Math.round(col.offsetHeight), gridH: Math.round(grid.offsetHeight), gridAlignItems: cs(grid).alignItems, overflowAncestors: chain }; }); console.log(label, JSON.stringify(r)); };
+await p.locator('#roles').scrollIntoViewIfNeeded();
+await p.evaluate(() => window.scrollTo(0, document.querySelector('#roles').offsetTop));
+await measure('at section top  ');
+await p.evaluate(() => window.scrollBy(0, 500));
+await measure('scrolled +500px  ');
+await p.evaluate(() => 0);
+await p.evaluate(() => window.scrollTo(0, document.querySelector('#roles').offsetTop));
+await p.evaluate(() => window.scrollBy(0, 500));
+await measure('items-start removed, scrolled +500px');
+await b.close();

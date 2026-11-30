@@ -1,0 +1,31 @@
+.blockquote {
+
+	&__content {
+		font-family: var(--font-family--serif );
+		// font-size: 1.15em;
+		font-style: italic;
+		opacity: 0.8;
+	}
+
+	cite {
+		font-size: var(--font-size--200);
+		font-weight: var(--weight--label);
+	}
+
+	&--border {
+		border-left: 4px solid var(--color--rule);
+		padding-left: var(--spacing-size--400);
+	}
+
+	&--small {
+		font-size: var(--font-size--300);
+	}
+
+	&--medium {
+		font-size: var(--font-size--500);
+	}
+
+	&--large {
+		font-size: var(--font-size--700);
+	}
+}

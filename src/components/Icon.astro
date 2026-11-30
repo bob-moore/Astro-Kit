@@ -1,0 +1,49 @@
+---
+/**
+ * Icon
+ *
+ * Inline Material Symbols SVG, resolved at build time from
+ * @iconify-json/material-symbols. No integration or site config needed.
+ *
+ * @module components
+ * @component Icon
+ * @version 1.0.0
+ */
+import { getIcon, type IconVariant } from '../scripts/icons';
+import '../styles/components/icon.scss';
+
+interface Props {
+	/** Material Symbols name, copied from fonts.google.com/icons (e.g. arrow_forward). */
+	name: string;
+	variant?: IconVariant;
+	filled?: boolean;
+	size?: number;
+	/** Required when the icon conveys meaning without adjacent text. Otherwise decorative. */
+	label?: string;
+	class?: string;
+}
+
+const {
+	name,
+	variant = 'outlined',
+	filled = false,
+	size = 24,
+	label,
+	class: className,
+} = Astro.props;
+
+const { viewBox, body } = getIcon(name, variant, filled);
+---
+
+<svg
+	class:list={['icon', className]}
+	width={size}
+	height={size}
+	viewBox={viewBox}
+	fill="currentColor"
+	role={label ? 'img' : undefined}
+	aria-label={label}
+	aria-hidden={label ? undefined : 'true'}
+	focusable="false"
+	set:html={body}
+/>

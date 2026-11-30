@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from 'astro:content';
+import Post from '@src/layouts/Post.astro';
+import { slugifyTerm } from '@src/lib/blog';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('posts', ({ data }) => !data.draft);
+
+	return posts.map((post) => ({
+		params: {
+			category: slugifyTerm(post.data.category),
+			slug: post.id,
+		},
+		props: { post },
+	}));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Post {post}>
+	<Content />
+</Post>

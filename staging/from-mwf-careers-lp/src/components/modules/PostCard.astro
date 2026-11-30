@@ -1,0 +1,41 @@
+---
+/**
+ * PostCard
+ *
+ * Blog post summary card with category, date, title and description.
+ *
+ * @module components
+ * @component PostCard
+ * @author Bob Moore <bob.moore@midwestfamilymadison.com>
+ * @version 1.0.0
+ */
+import type { CollectionEntry } from 'astro:content';
+import { postPath, categoryPath } from '@src/lib/blog';
+import Card from '@components/Card.astro';
+import PublishDate from '@components/PublishDate.astro';
+import '@styles/components/post-card.scss';
+
+interface Props {
+	post: CollectionEntry<'posts'>;
+	/** Heading level, chosen from the surrounding page outline. */
+	as?: 'h2' | 'h3';
+}
+
+const { post, as: Heading = 'h2' } = Astro.props;
+const { title, description, category, publishDate } = post.data;
+---
+
+<Card variant="bordered" class="post-card">
+	<p class="post-card__meta">
+		<a class="post-card__category" href={categoryPath(category)}>
+			{category}
+		</a>
+		<PublishDate date={publishDate} />
+	</p>
+
+	<Heading class="post-card__title">
+		<a href={postPath(post)}>{title}</a>
+	</Heading>
+
+	<p class="post-card__excerpt">{description}</p>
+</Card>

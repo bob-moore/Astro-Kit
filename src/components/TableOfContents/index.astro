@@ -1,0 +1,21 @@
+---
+import './style.scss';
+import TocIsland from './TocIsland.svelte';
+
+interface TocItem {
+	depth: number;
+	text: string;
+	id: string;
+}
+
+interface Props {
+	items: TocItem[];
+	className?: string;
+}
+
+const { items, className = 'article-toc' } = Astro.props;
+---
+
+{items.length > 0 && (
+	<TocIsland client:idle {items} {className} />
+)}

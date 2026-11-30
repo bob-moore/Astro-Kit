@@ -1,0 +1,48 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { read } from './helpers.mjs';
+
+/** The routes a fresh clone must produce, including the blog taxonomy. */
+const expected = [
+	'dist/index.html',
+	'dist/about/index.html',
+	'dist/contact/index.html',
+	'dist/contact/thank-you/index.html',
+	'dist/404.html',
+	'dist/blog/index.html',
+	'dist/blog/announcements/index.html',
+	'dist/blog/announcements/hello-world/index.html',
+	'dist/blog/guides/second-post/index.html',
+	'dist/blog/tag/starter/index.html',
+	'dist/rss.xml',
+	'dist/robots.txt',
+	'dist/site.webmanifest',
+	// A site held out of search (PUBLIC_NOINDEX, the default) has no sitemap.
+	...(process.env.PUBLIC_NOINDEX?.trim() === 'false'
+		? ['dist/sitemap-index.xml']
+		: []),
+];
+
+for (const route of expected) {
+	test(`${route} is built`, () => {
+		assert.ok(existsSync(route), `${route} was not generated`);
+	});
+}
+
+test('a tag shared by two posts lists both', () => {
+	const html = read('dist/blog/tag/starter/index.html');
+	assert.match(html, /Hello world/);
+	assert.match(html, /Writing with components/);
+});
+
+test('posts live under their category path', () => {
+	const html = read('dist/blog/index.html');
+	assert.match(html, /\/blog\/announcements\/hello-world\//);
+});
+
+test('the feed carries both posts with categories', () => {
+	const xml = read('dist/rss.xml');
+	assert.match(xml, /Hello world/);
+	assert.match(xml, /Announcements/);
+});

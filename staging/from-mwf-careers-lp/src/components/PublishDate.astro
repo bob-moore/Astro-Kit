@@ -1,0 +1,29 @@
+---
+/**
+ * PublishDate
+ *
+ * Formats a date in the site language and wraps it in a time element.
+ *
+ * @module components
+ * @component PublishDate
+ * @author Bob Moore <bob.moore@midwestfamilymadison.com>
+ * @version 1.0.0
+ */
+import { site } from '@src/site.config';
+
+interface Props {
+	date: Date;
+}
+
+const { date } = Astro.props;
+
+const formatDate = (date: Date) =>
+	date.toLocaleDateString(site.language, {
+		year: 'numeric',
+		month: 'long',
+		day: 'numeric',
+		timeZone: 'UTC',
+	});
+---
+
+<time datetime={date.toISOString()}>{formatDate(date)}</time>

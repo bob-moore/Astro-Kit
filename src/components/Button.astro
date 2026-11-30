@@ -1,0 +1,55 @@
+---
+/**
+ * Button
+ *
+ * Link or button with one or more theme-extensible variants.
+ *
+ * @module components
+ * @component Button
+ * @author Bob Moore <bob.moore@midwestfamilymadison.com>
+ * @version 1.0.0
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { formatVariants } from '../scripts/utilities';
+import '../styles/components/button.scss';
+
+type Props = (HTMLAttributes<'a'> | HTMLAttributes<'button'>) & {
+	variant?: string | string[];
+	size?: 'default' | 'large' | 'small';
+	width?: 'auto' | 'block';
+	href?: string;
+	type?: 'button' | 'submit' | 'reset';
+};
+
+const {
+	variant = 'primary',
+	size = 'default',
+	href,
+	type,
+	class: className,
+	width = 'auto',
+	...rest
+} = Astro.props;
+
+// Renders an anchor when it navigates, a button when it acts. Never a
+// <div> with a click handler.
+const Tag = href ? 'a' : 'button';
+const tagProps = href ? { href } : { type: type ?? 'button' };
+const variants = formatVariants(variant, 'button');
+---
+
+<Tag
+	class:list={[
+		'button',
+		variants,
+		size !== 'default' && `button--${size}`,
+		width !== 'auto' && `button--${width}-width`,
+		className,
+	]}
+	{...tagProps}
+	{...rest}
+>
+	<span class="button__content">
+		<slot />
+	</span>
+</Tag>

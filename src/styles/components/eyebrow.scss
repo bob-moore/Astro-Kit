@@ -1,0 +1,10 @@
+@layer components {
+	.eyebrow {
+		font-family: var(--font-family--mono);
+		font-size: var(--font-size--100);
+		font-weight: var(--weight--label);
+		letter-spacing: var(--tracking--wide);
+		line-height: var(--line-height--snug);
+		text-transform: uppercase;
+	}
+}

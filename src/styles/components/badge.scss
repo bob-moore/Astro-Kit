@@ -1,0 +1,28 @@
+@layer components {
+	.badge {
+		display: inline-flex;
+		gap: var(--spacing-size--100);
+		align-items: center;
+		padding: 0.05rem 0.35rem;
+		border-radius: var(--radius--base);
+		font-size: var(--font-size--100);
+		font-weight: 600;
+		border: 1px solid var(--badge--color, currentColor);
+		color: var(--badge--color, currentColor);
+		background: color-mix(in srgb, var(--badge--color, currentColor) 5%, transparent );
+
+		&--info {
+			--badge--color: var(--color--info);
+		}
+		&--success {
+			--badge--color: var(--color--success);
+		}
+		&--warning {
+			--badge--color: var(--color--warning);
+		}
+		&--error {
+			--badge--color: var(--color--error);
+		}
+	}
+
+}

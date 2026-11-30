@@ -1,0 +1,65 @@
+---
+import ToggleButton from './ToggleButton.svelte';
+import Icon from './Icon.astro;
+
+export interface NavItem {
+	label: string;
+	href: string;
+	children?: NavItem[];
+}
+
+export type NavItemData = NavItem;
+
+interface Props {
+	item: NavItemData;
+	current: string;
+	variant: 'inline' | 'stacked';
+	itemPath: string;
+	menuId: string;
+}
+
+const { item, current, variant, itemPath, menuId } = Astro.props;
+const { label, href, children } = item;
+const hasChildren = Boolean(children?.length);
+const submenuId = `${menuId}-sub-nav-${itemPath}`;
+---
+
+<li
+	class:list={[
+		'navigation__item',
+		hasChildren && 'navigation__item--has-children',
+	]}
+>
+	<span class="navigation__item-wrapper">
+		<a href={href} aria-current={current === href ? 'page' : undefined}>
+			{label}
+		</a>
+		{hasChildren && variant === 'stacked' && (
+			<ToggleButton
+				targetId={submenuId}
+				label={`Toggle sub-navigation for ${label}`}
+				useHidden
+				class="navigation__sub-toggle"
+			>
+				<Icon name="chevron_right" />
+			</ToggleButton>
+		)}
+	</span>
+	{hasChildren && (
+		<ul
+			class="navigation__sub-nav"
+			id={submenuId}
+			hidden={variant === 'stacked'}
+		>
+			{children?.map((child, index) => (
+				<Astro.self
+					item={child}
+					{current}
+					{variant}
+					itemPath={`${itemPath}-${index}`}
+					{menuId}
+				/>
+			))}
+		</ul>
+	)}
+</li>

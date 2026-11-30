@@ -1,0 +1,13 @@
+{
+    "extends": "astro/tsconfigs/strict",
+    "include": ["src", "tests", "scripts"],
+    "exclude": ["node_modules", "dist"],
+    "compilerOptions": {
+        "paths": {
+            "@src/*": ["./src/*"],
+            "@components/*": ["./src/components/*"],
+            "@styles/*": ["./src/styles/*"],
+            "@scripts/*": ["./scripts/*"]
+        }
+    }
+}

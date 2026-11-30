@@ -1,0 +1,38 @@
+---
+/**
+ * Eyebrow
+ *
+ * Eyebrow with one or more theme-extensible variants.
+ *
+ * @module components
+ * @component Eyebrow
+ * @author Bob Moore <bob.moore@midwestfamilymadison.com>
+ * @version 1.0.0
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { formatVariants } from '../scripts/utilities';
+import '../styles/components/eyebrow.scss';
+
+type Props = (HTMLAttributes<'a'> | HTMLAttributes<'span'>) & {
+	variant?: string | string[];
+	label?: string;
+};
+
+const {
+	variant = '',
+	class: className,
+	label = '',
+	...rest
+} = Astro.props;
+
+const variants = formatVariants(variant, 'eyebrow');
+---
+
+<span
+	class:list={[
+		'eyebrow',
+		variants,
+		className,
+	]}
+	{...rest}
+><slot>{label}</slot></span>

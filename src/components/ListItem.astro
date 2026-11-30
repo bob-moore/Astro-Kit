@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import '../styles/components/list-item.scss';
+
+type Props = HTMLAttributes<'li'> & {
+	iconName?: string;
+	iconSize?: number;
+	align?: 'start' | 'center' | 'end';
+	iconOffset?: string;
+};
+
+const {
+	iconName = '',
+	iconSize = 20,
+	class: className,
+	align = 'start',
+	iconOffset = '',
+	...rest
+} = Astro.props;
+
+const style = iconOffset ? `--list-item-icon-offset: ${iconOffset};` : '';
+---
+
+<li class:list={['list-item', className, `list-item--align-${align}`]} style={`${style}`} {...rest}>
+	{iconName && <Icon name={iconName} size={iconSize} />}
+	<span><slot /></span>
+</li>

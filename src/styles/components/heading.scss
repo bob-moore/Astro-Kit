@@ -1,0 +1,50 @@
+@layer components {
+	$heading-steps: (
+		'1': 900,
+		'2': 800,
+		'3': 700,
+		'4': 600,
+		'5': 500,
+		'6': 400,
+	);
+
+	@each $level, $step in $heading-steps {
+		.heading.heading--h#{$level} {
+			font-size: var(--font-size--#{$step}--clamp);
+
+			&.heading--large {
+				font-size: var(--font-size--#{$step}--clamp--larger);
+			}
+
+			&.heading--small {
+				font-size: var(--font-size--#{$step}--clamp--smaller);
+			}
+
+			&.heading--prose,
+			&.heading--fixed,
+			.prose & {
+				font-size: var(--font-size--#{$step});
+			}
+		}
+	}
+
+	@for $i from 1 through 10 {
+		$step: $i * 100;
+
+		.heading.font-size--#{$step} {
+			font-size: var(--font-size--#{$step});
+
+			&.clamp {
+				font-size: var(--font-size--#{$step}--clamp);
+
+				&.large {
+					font-size: var(--font-size--#{$step}--clamp--larger);
+				}
+
+				&.small {
+					font-size: var(--font-size--#{$step}--clamp--smaller);
+				}
+			}
+		}
+	}
+}

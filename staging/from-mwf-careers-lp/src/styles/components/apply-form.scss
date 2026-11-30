@@ -1,0 +1,103 @@
+// // The form carries no surface of its own. The host supplies the card,
+// // padding and the #apply anchor. Plain class selectors under .apply-form.
+// .apply-form {
+// 	--focus: var(--link);
+// 	color: var(--ink);
+
+// 	&__body {
+// 		display: grid;
+// 		gap: var(--spacing-size--400);
+// 	}
+
+// 	.apply-form__title {
+// 		margin: 0;
+// 		color: var(--brand);
+// 		font-size: var(--font-size--600--clamp);
+// 	}
+
+// 	&__head p,
+// 	&__eeo,
+// 	&__success p {
+// 		margin: var(--spacing-size--200) 0 0;
+// 		color: var(--ink-soft);
+// 	}
+
+// 	&__eeo {
+// 		margin: 0;
+// 		font-size: var(--font-size--100);
+// 	}
+
+// 	&__row {
+// 		display: flex;
+// 		flex-wrap: wrap;
+// 		gap: var(--spacing-size--400);
+
+// 		> * {
+// 			flex: 1 1 12rem;
+// 		}
+// 	}
+
+// 	&__field {
+// 		display: grid;
+// 		gap: var(--spacing-size--100);
+// 		align-content: start;
+// 	}
+
+// 	label {
+// 		font-size: var(--font-size--200);
+// 		font-weight: var(--weight--label);
+// 		color: var(--label);
+// 	}
+
+// 	&__hint {
+// 		font-weight: var(--weight--body);
+// 		color: var(--ink-soft);
+// 	}
+
+// 	input:not([type='hidden']),
+// 	select {
+// 		width: 100%;
+// 		min-height: 3rem;
+// 		padding: var(--form-padding);
+// 		border: 1px solid var(--field-edge);
+// 		border-radius: var(--radius--sm);
+// 		background: var(--surface);
+// 		color: var(--ink);
+// 		font: inherit;
+
+// 		&[aria-invalid='true'] {
+// 			border-color: var(--error);
+// 		}
+// 	}
+
+// 	&__file {
+// 		border-style: dashed;
+// 		background: var(--surface-soft);
+// 	}
+
+// 	&__error {
+// 		margin: 0;
+// 		color: var(--error);
+// 		font-size: var(--font-size--200);
+// 	}
+
+// 	&__summary {
+// 		padding: var(--spacing-size--300);
+// 		border: 1px solid var(--error);
+// 		border-radius: var(--radius--sm);
+// 		color: var(--error);
+
+// 		p,
+// 		ul {
+// 			margin: 0;
+// 		}
+
+// 		a {
+// 			text-decoration: underline;
+// 		}
+// 	}
+
+// 	.button {
+// 		min-height: 3rem;
+// 	}
+// }

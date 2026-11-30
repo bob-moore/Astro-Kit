@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import BlogArchive from '@src/layouts/BlogArchive.astro';
+import { sortPosts } from '@src/lib/blog';
+
+const posts = sortPosts(
+	await getCollection('posts', ({ data }) => !data.draft),
+);
+---
+
+<BlogArchive
+	title="Blog"
+	description="Articles, updates and guides."
+	{posts}
+	breadcrumbs={[
+		{ name: 'Home', path: '/' },
+		{ name: 'Blog', path: '/blog/' },
+	]}
+/>

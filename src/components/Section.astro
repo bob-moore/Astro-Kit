@@ -1,0 +1,49 @@
+---
+import type { ComponentProps, HTMLAttributes } from 'astro/types';
+import Container from './Container.astro';
+import { formatVariants } from '../scripts/utilities';
+import '../styles/components/section.scss';
+
+type Props = HTMLAttributes<'section'> & {
+	/** Background treatment. */
+	variant?: string|string[];
+	width?: 'wide' | 'narrow' | 'full';
+	/** padding value. `none` for sections that manage their own. */
+	size?: 'small' | 'large' | 'prospective';
+	/**
+	 * `false` skips the inner Container when the section lays out its own grid.
+	 * An object is passed straight through to the Container (class, width, data-*, etc).
+	 */
+	container?: boolean | ComponentProps<typeof Container>;
+};
+
+const {
+	variant = '',
+	width = '',
+	size = '',
+	container = true,
+	class: className,
+	...rest
+} = Astro.props;
+
+const containerProps = typeof container === 'object' ? container : {};
+---
+
+<section
+	class:list={[
+		'section',
+		formatVariants(variant, 'section'),
+		width !== '' && `section--${width}`,
+		size !== '' && `section--${size}`,
+		className,
+	]}
+	{...rest}
+>
+	{!container ? (
+		<slot />
+	) : (
+		<Container width={width || undefined} {...containerProps}>
+			<slot />
+		</Container>
+	)}
+</section>

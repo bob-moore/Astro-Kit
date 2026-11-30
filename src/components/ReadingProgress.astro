@@ -1,0 +1,24 @@
+---
+/**
+ * ReadingProgress
+ *
+ * Thin bar that fills as the page scrolls. CSS only: a scroll-driven
+ * animation scales the indicator from 0 to 1. Browsers without
+ * `animation-timeline` never show the bar.
+ *
+ * @module components
+ * @component ReadingProgress
+ * @author Bob Moore <bob.moore@midwestfamilymadison.com>
+ * @version 1.0.0
+ */
+import type { HTMLAttributes } from 'astro/types';
+import '../styles/components/reading-progress.scss';
+
+type Props = HTMLAttributes<'div'>;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<div class:list={['reading-progress', className]} aria-hidden="true" {...rest}>
+	<span class="reading-progress__indicator"></span>
+</div>

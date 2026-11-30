@@ -1,0 +1,97 @@
+@use 'sass:math';
+@use 'sass:string';
+@use 'sass:list';
+@use 'sass:map';
+
+@mixin invisible() {
+	position: absolute;
+	height: 1px;
+	width: 1px;
+	margin: -1px;
+	padding: 0;
+	border: 0;
+	clip-path: inset(50%);
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+$breakpoints: (
+	'sm': 640px,
+	'md': 768px,
+	'lg': 1024px,
+	'xl': 1280px,
+	'2xl': 1536px,
+);
+
+@function str-replace($string, $search, $replace: '') {
+	$index: string.index($string, $search);
+
+	@if $index {
+		@return string.slice($string, 1, $index - 1) + $replace +
+			str-replace(
+				string.slice($string, $index + string.length($search)),
+				$search,
+				$replace
+			);
+	}
+
+	@return $string;
+}
+
+@function list-remove($list, $index) {
+	$new-list: ();
+
+	@for $i from 1 through list.length($list) {
+		@if $i != $index {
+			$new-list: list.append($new-list, list.nth($list, $i), 'space');
+		}
+	}
+
+	@return $new-list;
+}
+
+@mixin media($args...) {
+	$media-queries: '';
+
+	@each $arg in $args {
+		$found: false;
+
+		@each $name, $value in $breakpoints {
+			@if string.index($arg, $name) and not
+				string.index($arg, $name + '-')
+			{
+				$found: true;
+
+				@if string.index($arg, 'max') {
+					$value: $value - 1px;
+				}
+
+				$breakpoint: str-replace($arg, $name, $value);
+				$media-queries: list.append(
+					$media-queries,
+					$breakpoint,
+					$separator: comma
+				);
+			}
+		}
+
+		@if $found == false {
+			$media-queries: list.append(
+				$media-queries,
+				$arg,
+				$separator: comma
+			);
+		}
+	}
+
+	$media-queries: list-remove($media-queries, 1);
+	$query-string: '';
+
+	@each $media-query in $media-queries {
+		$query-string: $query-string + ' and (' + $media-query + ')';
+	}
+
+	@media only screen#{$query-string} {
+		@content;
+	}
+}

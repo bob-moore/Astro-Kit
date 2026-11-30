@@ -1,0 +1,20 @@
+@layer components {
+	.container {
+		width: 100%;
+		max-width: var(--container-width);
+		margin-inline: auto;
+
+		&--wide {
+			max-width: var(--container-width--wide);
+		}
+
+		&--narrow {
+			max-width: var(--container-width--narrow);
+		}
+
+		&--full {
+			max-width: none;
+			padding-inline: 0;
+		}
+	}
+}

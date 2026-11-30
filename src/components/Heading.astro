@@ -1,0 +1,42 @@
+---
+/**
+ * Heading
+ *
+ * Heading with one or more theme-extensible variants.
+ *
+ * @module components
+ * @component Heading
+ * @author Bob Moore <bob.moore@midwestfamilymadison.com>
+ * @version 1.0.0
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { formatVariants } from '../scripts/utilities';
+import '../styles/components/heading.scss';
+
+type Props = (HTMLAttributes<'a'> | HTMLAttributes<'span'>) & {
+	variant?: string | string[];
+	label?: string;
+	level?: '1' | '2' | '3' | '4' | '5' | '6';
+};
+
+const {
+	variant = '',
+	class: className,
+	label = '',
+	level = '2',
+	...rest
+} = Astro.props;
+
+const variants = formatVariants(variant, 'heading');
+const HeadingTag = `h${level}`;
+---
+
+<HeadingTag
+	class:list={[
+		'heading',
+		'heading--h' + level,
+		variants,
+		className,
+	]}
+	{...rest}
+><slot>{label}</slot></HeadingTag>

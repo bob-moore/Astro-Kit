@@ -1,0 +1,38 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { formatVariants } from '../scripts/utilities';
+import type { Props as AccordionItemProps } from './AccordionItem.astro';
+import AccordionItem from './AccordionItem.astro';
+import '../styles/components/accordion.scss';
+
+type Props = HTMLAttributes<'div'> & {
+	icon?: string;
+	group?: string;
+	variant?: string | string[];
+	items?: AccordionItemProps[];
+	itemProps?: AccordionItemProps;
+	iconPosition?: 'before' | 'after';
+};
+
+const {
+	icon = '',
+	iconPosition = 'before',
+	group,
+	items = [],
+	variant = '',
+	class: className,
+	itemProps = {},
+	...rest
+} = Astro.props;
+---
+
+<div
+	class:list={['accordion', ...formatVariants(variant,'accordion'), className]}
+	{...rest}
+>
+	<slot>
+		{items.map(item => (
+			<AccordionItem {...{ group, iconPosition, icon, ...itemProps, ...item }} />
+		))}
+	</slot>
+</div>

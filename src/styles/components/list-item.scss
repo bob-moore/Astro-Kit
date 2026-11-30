@@ -1,0 +1,24 @@
+@layer components {
+	.list-item {
+
+		&:has(.icon) {
+			display: flex;
+			align-items: start;
+			gap: var(--spacing-size--200);
+
+			.icon {
+				margin-top: var(--list-item-icon-offset, 0);
+			}
+
+			&.list-item--align-start {
+				align-items: start;
+			}
+			&.list-item--align-center {
+				align-items: center;
+			}
+			&.list-item--align-end {
+				align-items: end;
+			}
+		}
+	}
+}

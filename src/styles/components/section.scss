@@ -1,0 +1,34 @@
+@layer components {
+	.section {
+		padding-block: var(--spacing-size--900--clamp);
+		padding-inline: var(--spacing-size--600--clamp);
+
+		&--small {
+			padding-block: var(--spacing-size--400--clamp);
+		}
+
+		&--large{
+			padding-block: var(--spacing-size--1200--clamp);
+		}
+
+		&--wide {
+			max-width: var( --container-width--wide);
+			margin-inline: auto;
+		}
+
+		&--narrow {
+			max-width: var( --container-width--narrow);
+			margin-inline: auto;
+		}
+
+		&--full {
+			width: 100vw;
+			position: relative;
+			left: 50%;
+			right: 50%;
+			margin-left: -50vw;
+			margin-right: -50vw;
+			max-width: 100vw;
+		}
+	}
+}

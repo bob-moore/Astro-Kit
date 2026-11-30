@@ -1,0 +1,127 @@
+---
+/**
+ * Drawer
+ *
+ * Panel that slides in from an edge. A native modal <dialog> provides focus
+ * trapping, Escape, the inert page and the backdrop, and invoker commands
+ * (`command` / `commandfor`) open and close it, so there is no state and no
+ * script beyond a small Safari fallback for backdrop clicks.
+ *
+ * The default slot is the panel content. A default open button renders beside
+ * the drawer; fill the `trigger` slot to replace it, or set `showTrigger` to
+ * false and place your own button anywhere. Any button that names the id works:
+ *
+ *   <Button command="show-modal" commandfor="menu" aria-label="Open menu">
+ *     <Icon name="menu" />
+ *   </Button>
+ *
+ * The close button is the `close` slot; fill it to replace the default.
+ *
+ * @module components
+ * @component Drawer
+ * @author Bob Moore <bob.moore@midwestfamilymadison.com>
+ * @version 1.0.0
+ */
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import { formatVariants } from '../scripts/utilities';
+import '../styles/components/drawer.scss';
+
+type Props = HTMLAttributes<'dialog'> & {
+	/** Names the drawer; buttons target it with `commandfor`. */
+	id: string;
+	/** Accessible name for the panel. */
+	label: string;
+	side?: 'start' | 'end' | 'top' | 'bottom';
+	variant?: string | string[];
+	/** Render the open button next to the drawer. */
+	showTrigger?: boolean;
+};
+
+const {
+	id,
+	label,
+	side = 'end',
+	variant = '',
+	showTrigger = true,
+	class: className,
+	...rest
+} = Astro.props;
+
+// Typed attributes do not know the invoker pair yet.
+const openCommand = { command: 'show-modal', commandfor: id };
+const closeCommand = { command: 'close', commandfor: id };
+---
+
+{
+	showTrigger && (
+		<slot name="trigger">
+			<Button
+				type="button"
+				variant="toggle"
+				class="drawer__trigger"
+				aria-label={`Open ${label}`}
+				aria-haspopup="dialog"
+				aria-controls={id}
+				{...openCommand}
+			>
+				<Icon name="menu" />
+				<span class="screen-reader-text">Open {label}</span>
+			</Button>
+		</slot>
+	)
+}
+
+<dialog
+	{id}
+	closedby="any"
+	class:list={[
+		'drawer',
+		`drawer--${side}`,
+		formatVariants(variant, 'drawer'),
+		className,
+	]}
+	aria-label={label}
+	{...rest}
+>
+	<div class="drawer__controls">
+		<slot name="close">
+			<Button
+				type="button"
+				variant="toggle"
+				class="drawer__close"
+				aria-label={`Close ${label}`}
+				{...closeCommand}
+			>
+				<Icon name="close" />
+				<span class="screen-reader-text">Close {label}</span>
+			</Button>
+		</slot>
+	</div>
+	<div class="drawer__inner"><slot /></div>
+</dialog>
+
+<script>
+	// Safari does not support `closedby` yet, so a click on ::backdrop (which is
+	// dispatched to the dialog itself, outside its box) would not close it.
+	// Browsers that support the attribute never run this.
+	if (!('closedBy' in HTMLDialogElement.prototype)) {
+		document.addEventListener('click', (event) => {
+			const dialog = event.target;
+			if (
+				!(dialog instanceof HTMLDialogElement) ||
+				!dialog.classList.contains('drawer')
+			) {
+				return;
+			}
+			const box = dialog.getBoundingClientRect();
+			const outside =
+				event.clientX < box.left ||
+				event.clientX > box.right ||
+				event.clientY < box.top ||
+				event.clientY > box.bottom;
+			if (outside) dialog.close();
+		});
+	}
+</script>

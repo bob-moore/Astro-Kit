@@ -1,0 +1,42 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { NavItem } from './NavItem.astro';
+import type { NavItemData } from './NavItem.astro';
+import './style.scss';
+
+type Props = HTMLAttributes<'nav'> & {
+	items: NavItemData[];
+	label: string;
+	variant?: 'inline' | 'stacked';
+};
+
+const {
+	items,
+	label,
+	variant = 'stacked',
+	class: className,
+	id,
+	...rest
+} = Astro.props;
+const menuId = id ?? `navigation-${crypto.randomUUID()}`;
+const current = Astro.url.pathname;
+---
+
+<nav
+	class:list={['navigation', `navigation--${variant}`, className]}
+	id={menuId}
+	aria-label={label}
+	{...rest}
+>
+	<ul class="navigation__container">
+		{items.map((item, index) => (
+			<NavItem
+				{item}
+				{current}
+				{variant}
+				itemPath={String(index)}
+				menuId={menuId}
+			/>
+		))}
+	</ul>
+</nav>

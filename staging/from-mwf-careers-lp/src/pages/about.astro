@@ -1,0 +1,39 @@
+---
+import Base from '@src/layouts/Base.astro';
+import { webPageGraph } from '@src/seo';
+import { Section, Prose } from '@components/index.ts';
+
+const title = 'About';
+const description =
+	'An example brochure page. Pages are .astro files that own their own metadata and structure.';
+
+const graph = webPageGraph({
+	url: '/about/',
+	title,
+	description,
+	breadcrumbs: [
+		{ name: 'Home', path: '/' },
+		{ name: 'About', path: '/about/' },
+	],
+});
+---
+
+<Base {title} {description} {graph}>
+	<Section width="narrow">
+		<header class="mb-7 grid max-w-narrow gap-3">
+			<p class="eyebrow">About</p>
+			<h1>A page is a component, not a content entry</h1>
+		</header>
+		<Prose>
+			<p>
+				This starter has no <code>pages</code> collection. A brochure
+				page's structure is design work, so it lives in an{' '}
+				<code>.astro</code> file where it can compose real components.
+			</p>
+			<p>
+				Only the blog uses a content collection, because posts are
+				genuinely uniform and benefit from a schema.
+			</p>
+		</Prose>
+	</Section>
+</Base>
